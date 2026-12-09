@@ -46,6 +46,7 @@ def main():
 
   config = Config(
     use_tinyasr=args.use_tinyasr,
+    tinyasr_threads=args.tinyasr_threads,
     input=Config.Input(
       urls_or_paths=args.urls_or_paths,
       skip_if_output_exist=args.skip_if_output_exist,
@@ -100,7 +101,7 @@ def farrigh(config: Config) -> Generator[dict[str, Any], None, None]:
         raise
       raise RuntimeError('TinyASR requires Python 3.12+ and the tafrigh[tinyasr] extra.') from error
 
-    model = Model('ar', threads=2)
+    model = Model('ar', threads=config.tinyasr_threads)
   elif not config.use_wit():
     model = whisper_utils.load_model(config.whisper)
 

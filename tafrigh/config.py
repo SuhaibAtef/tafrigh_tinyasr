@@ -9,12 +9,14 @@ class Config:
   def __init__(
     self, input: 'Config.Input', whisper: 'Config.Whisper', wit: 'Config.Wit', output: 'Config.Output',
     use_tinyasr: bool = False,
+    tinyasr_threads: int = 2,
   ):
     self.input = input
     self.whisper = whisper
     self.wit = wit
     self.output = output
     self.use_tinyasr = use_tinyasr
+    self.tinyasr_threads = tinyasr_threads
 
     if use_tinyasr and self.use_wit():
       raise ValueError("TinyASR and wit.ai cannot be selected together.")

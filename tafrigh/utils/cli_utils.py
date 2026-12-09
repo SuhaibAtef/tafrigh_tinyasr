@@ -128,7 +128,12 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     help='The maximum allowed cutting duration. It should be between 1 and 17.',
   )
 
-  parser.add_argument('--use_tinyasr', action='store_true', help='Transcribe Arabic offline with TinyASR.')
+  tinyasr_group = parser.add_argument_group('TinyASR')
+  tinyasr_group.add_argument('--use_tinyasr', action='store_true', help='Transcribe Arabic offline with TinyASR.')
+  tinyasr_group.add_argument(
+    '--tinyasr_threads', type=int, choices=range(1, 65), metavar='[1-64]', default=2,
+    help='Number of CPU threads used by TinyASR.',
+  )
 
   output_group = parser.add_argument_group('Output')
 
