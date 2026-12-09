@@ -217,6 +217,10 @@ def process_url(
     save_response=config.output.save_yt_dlp_responses,
   )
 
+  if not url_data:
+    logging.error('Could not download %s. Check the downloader error or transcribe a local copy.', url)
+    return
+
   elements = [url_data]
 
   if url_data.get('_type', '') == 'playlist':

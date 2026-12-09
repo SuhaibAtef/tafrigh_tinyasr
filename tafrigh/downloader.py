@@ -19,6 +19,9 @@ class Downloader:
       self.youtube_dl_with_archive.download(url)
       url_data = self.youtube_dl_without_archive.extract_info(url, download=False)
 
+      if url_data is None:
+        return {}
+
       if retries <= 0 or not self._should_retry(url_data):
         break
 
