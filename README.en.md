@@ -12,7 +12,7 @@
 
   <a href="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml" target="_blank"><img src="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/summary/new_code?id=ieasybooks_tafrigh" target="_blank"><img src="https://sonarcloud.io/api/project_badges/measure?project=ieasybooks_tafrigh&metric=code_smells" /></a>
-  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b1ad7749facc7d4c1942e9fa93375ed4ce633b82/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
+  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b2cd6a1c65f082a646abc8e86d806b1a441a33b1/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
 </div>
 
 <div align="center">
@@ -49,7 +49,7 @@
 
 <h2>TinyASR for Arabic audio</h2>
 
-<p>Open <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b1ad7749facc7d4c1942e9fa93375ed4ce633b82/colab_notebook.ipynb">this fork’s Colab notebook</a>, select a standard CPU runtime with Python 3.12 or later, and choose <code>TinyASR</code> in <code>engine</code>. Paste one or more YouTube URLs separated by spaces, or leave <code>urls</code> blank and upload one or more audio files in Colab’s Files pane. The notebook downloads TXT and SRT files when transcription finishes.</p>
+<p>Open <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b2cd6a1c65f082a646abc8e86d806b1a441a33b1/colab_notebook.ipynb">this fork’s Colab notebook</a>, select a standard CPU runtime with Python 3.12 or later, and choose <code>TinyASR</code> in <code>engine</code>. Paste one or more YouTube URLs separated by spaces, or leave <code>urls</code> blank and upload one or more audio files in Colab’s Files pane. The notebook downloads TXT and SRT files when transcription finishes.</p>
 
 <p>To use the fork locally with a supported TinyASR wheel (Linux x86-64 or macOS arm64):</p>
 

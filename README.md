@@ -12,7 +12,7 @@
 
   <a href="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml" target="_blank"><img src="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/summary/new_code?id=ieasybooks_tafrigh" target="_blank"><img src="https://sonarcloud.io/api/project_badges/measure?project=ieasybooks_tafrigh&metric=code_smells" /></a>
-  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b1ad7749facc7d4c1942e9fa93375ed4ce633b82/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
+  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b2cd6a1c65f082a646abc8e86d806b1a441a33b1/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
 </div>
 
 <div align="center">
@@ -48,7 +48,7 @@
 
 <h2 dir="rtl">تفريغ الصوت العربي باستخدام TinyASR</h2>
 
-<p dir="rtl">افتح <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b1ad7749facc7d4c1942e9fa93375ed4ce633b82/colab_notebook.ipynb">دفتر Colab لهذه النسخة</a>، واختر وقت تشغيل عاديًا (CPU) مع Python 3.12 أو أحدث، ثم اختر <code>TinyASR</code> في حقل <code>engine</code>. ألصق رابطًا أو أكثر من YouTube وافصلها بمسافة، أو اترك حقل <code>urls</code> فارغًا وارفع ملفًا أو أكثر من تبويب الملفات. يُنزّل الدفتر ملفات TXT وSRT تلقائيًا عند انتهاء التفريغ.</p>
+<p dir="rtl">افتح <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/b2cd6a1c65f082a646abc8e86d806b1a441a33b1/colab_notebook.ipynb">دفتر Colab لهذه النسخة</a>، واختر وقت تشغيل عاديًا (CPU) مع Python 3.12 أو أحدث، ثم اختر <code>TinyASR</code> في حقل <code>engine</code>. ألصق رابطًا أو أكثر من YouTube وافصلها بمسافة، أو اترك حقل <code>urls</code> فارغًا وارفع ملفًا أو أكثر من تبويب الملفات. يُنزّل الدفتر ملفات TXT وSRT تلقائيًا عند انتهاء التفريغ.</p>
 
 <p dir="rtl">لاستخدام هذه النسخة محليًا على نظام يدعم الحزمة الجاهزة (Linux x86-64 أو macOS arm64):</p>
 
