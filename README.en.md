@@ -12,7 +12,7 @@
 
   <a href="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml" target="_blank"><img src="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/summary/new_code?id=ieasybooks_tafrigh" target="_blank"><img src="https://sonarcloud.io/api/project_badges/measure?project=ieasybooks_tafrigh&metric=code_smells" /></a>
-  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" /></a>
 </div>
 
 <div align="center">
