@@ -6,11 +6,18 @@ from .types.transcript_type import TranscriptType
 
 
 class Config:
-  def __init__(self, input: 'Config.Input', whisper: 'Config.Whisper', wit: 'Config.Wit', output: 'Config.Output'):
+  def __init__(
+    self, input: 'Config.Input', whisper: 'Config.Whisper', wit: 'Config.Wit', output: 'Config.Output',
+    use_tinyasr: bool = False,
+  ):
     self.input = input
     self.whisper = whisper
     self.wit = wit
     self.output = output
+    self.use_tinyasr = use_tinyasr
+
+    if use_tinyasr and self.use_wit():
+      raise ValueError("TinyASR and wit.ai cannot be selected together.")
 
   def use_wit(self) -> bool:
     return self.wit.wit_client_access_tokens != []

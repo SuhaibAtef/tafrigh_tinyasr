@@ -7,20 +7,21 @@ import sys
 
 from collections import deque
 from pathlib import Path
-from typing import Any, Generator
+from typing import TYPE_CHECKING, Any, Generator
+
+import requests
 
 from tqdm import tqdm
 
 from .config import Config
 from .downloader import Downloader
+from .recognizers.tinyasr_recognizer import recognize_tinyasr
 from .types.segment_type import SegmentType
 from .utils import cli_utils, file_utils, time_utils
 from .writer import Writer
 
 
 try:
-  import requests
-
   from .recognizers.wit_recognizer import WitRecognizer
   from .utils.wit import file_utils as wit_file_utils
 except ModuleNotFoundError:
@@ -29,16 +30,22 @@ except ModuleNotFoundError:
 
 try:
   from .recognizers.whisper_recognizer import WhisperRecognizer
-  from .types.whisper.type_hints import WhisperModel
   from .utils.whisper import whisper_utils
 except ModuleNotFoundError:
   pass
+
+
+if TYPE_CHECKING:
+  from tinyasr import Model as TinyASRModel
+
+  from .types.whisper.type_hints import WhisperModel
 
 
 def main():
   args = cli_utils.parse_args(sys.argv[1:])
 
   config = Config(
+    use_tinyasr=args.use_tinyasr,
     input=Config.Input(
       urls_or_paths=args.urls_or_paths,
       skip_if_output_exist=args.skip_if_output_exist,
@@ -85,7 +92,16 @@ def farrigh(config: Config) -> Generator[dict[str, Any], None, None]:
   prepare_output_dir(config.output.output_dir)
 
   model = None
-  if not config.use_wit():
+  if config.use_tinyasr:
+    try:
+      from tinyasr import Model
+    except ModuleNotFoundError as error:
+      if error.name != 'tinyasr':
+        raise
+      raise RuntimeError('TinyASR requires Python 3.12+ and the tafrigh[tinyasr] extra.') from error
+
+    model = Model('ar', threads=2)
+  elif not config.use_wit():
     model = whisper_utils.load_model(config.whisper)
 
   segments: list[SegmentType] = []
@@ -126,7 +142,7 @@ def prepare_output_dir(output_dir: str) -> None:
 
 def process_local(
   path: Path,
-  model: 'WhisperModel',
+  model: 'WhisperModel | TinyASRModel | None',
   config: Config,
   progress_info: dict,
 ) -> Generator[tuple[dict[str, Any], list[SegmentType]], None, None]:
@@ -158,6 +174,8 @@ def process_local(
     if config.use_wit():
       mp3_file_path = str(wit_file_utils.convert_to_mp3(file['file_path']).absolute())
       recognize_generator = WitRecognizer(verbose=config.input.verbose).recognize(mp3_file_path, config.wit)
+    elif config.use_tinyasr:
+      recognize_generator = recognize_tinyasr(file_path, model)
     else:
       recognize_generator = WhisperRecognizer(verbose=config.input.verbose).recognize(
           file_path,
@@ -189,7 +207,7 @@ def process_local(
 
 def process_url(
   url: str,
-  model: 'WhisperModel',
+  model: 'WhisperModel | TinyASRModel | None',
   config: Config,
   progress_info: dict,
 ) -> Generator[tuple[dict[str, Any], list[SegmentType]], None, None]:
@@ -238,6 +256,8 @@ def process_url(
 
     if config.use_wit():
       recognize_generator = WitRecognizer(verbose=config.input.verbose).recognize(file_path, config.wit)
+    elif config.use_tinyasr:
+      recognize_generator = recognize_tinyasr(file_path, model)
     else:
       recognize_generator = WhisperRecognizer(verbose=config.input.verbose).recognize(
         file_path,

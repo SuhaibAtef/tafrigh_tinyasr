@@ -27,18 +27,24 @@ repository = "https://github.com/ieasybooks/tafrigh"
 python = ">=3.10"
 tqdm = ">=4.67.1"
 yt-dlp = {version = ">=2025.3.31", extras = ["default"]}
-auditok = ">=0.4.1"
-pydub = ">=0.25.1"
+auditok = {version = ">=0.4.1", optional = true}
+pydub = {version = ">=0.25.1", optional = true}
 requests = ">=2.32.0"
-faster-whisper = ">=1.1.0"
-stable-ts = ">=2.19.0"
-openai-whisper = ">=20240930"
-numba = ">=0.60.0" # This is required to be able to install llvmlite.
+faster-whisper = {version = ">=1.1.0", optional = true}
+stable-ts = {version = ">=2.19.0", optional = true}
+openai-whisper = {version = ">=20240930", optional = true}
+numba = {version = ">=0.60.0", optional = true}
+av = [
+    {version = ">=11,<19", python = "<3.12", optional = true},
+    {version = ">=19.0.2,<20", python = ">=3.12", optional = true},
+]
+tinyasr = {version = "0.1.0", markers = "python_version >= '3.12' and (extra == 'tinyasr' or extra == 'all')", optional = true}
 
 [tool.poetry.extras]
 wit = ["auditok", "pydub", "requests"]
-whisper = ["faster-whisper", "openai-whisper", "stable-ts"]
-all = ["wit", "whisper"]
+whisper = ["faster-whisper", "openai-whisper", "stable-ts", "numba", "av"]
+tinyasr = ["tinyasr", "av"]
+all = ["auditok", "pydub", "requests", "faster-whisper", "openai-whisper", "stable-ts", "numba", "av", "tinyasr"]
 
 [tool.poetry.scripts]
 tafrigh = "tafrigh.cli:main"

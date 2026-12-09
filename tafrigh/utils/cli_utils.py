@@ -128,6 +128,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     help='The maximum allowed cutting duration. It should be between 1 and 17.',
   )
 
+  parser.add_argument('--use_tinyasr', action='store_true', help='Transcribe Arabic offline with TinyASR.')
+
   output_group = parser.add_argument_group('Output')
 
   output_group.add_argument(
@@ -169,7 +171,10 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
   output_group.add_argument('-o', '--output_dir', default='.', help='Directory to save the outputs.')
 
-  return parser.parse_args(argv)
+  args = parser.parse_args(argv)
+  if args.use_tinyasr and args.wit_client_access_tokens:
+    parser.error('--use_tinyasr and --wit_client_access_tokens cannot be used together.')
+  return args
 
 
 def int_or_none(v, scale=1, default=None, get_attr=None, invscale=1):

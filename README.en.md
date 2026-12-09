@@ -1,6 +1,4 @@
-> **Archived:** This repository is no longer maintained. The new maintained version is [tafrigh-rs](https://github.com/ieasybooks/tafrigh-rs).
->
-> The documentation below describes this archived implementation.
+> This fork adds TinyASR to the original Python version of Tafrigh. The upstream Python project is archived, and its successor is [tafrigh-rs](https://github.com/ieasybooks/tafrigh-rs).
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/7662492/229289746-89c5a4c7-afa6-4d46-a0e6-63dfdeb98285.jpg" style="width: 100%;"/>
@@ -14,7 +12,7 @@
 
   <a href="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml" target="_blank"><img src="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/summary/new_code?id=ieasybooks_tafrigh" target="_blank"><img src="https://sonarcloud.io/api/project_badges/measure?project=ieasybooks_tafrigh&metric=code_smells" /></a>
-  <a href="https://tafrigh.ieasybooks.com" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
 </div>
 
 <div align="center">
@@ -49,6 +47,21 @@
   <li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> installed on your computer</li>
 </ul>
 
+<h2>TinyASR for Arabic audio</h2>
+
+<p>Open <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb">this fork’s Colab notebook</a>, select a standard CPU runtime with Python 3.12 or later, and choose <code>TinyASR</code> in <code>engine</code>. Paste one or more YouTube URLs separated by spaces, or leave <code>urls</code> blank and upload one or more audio files in Colab’s Files pane. The notebook downloads TXT and SRT files when transcription finishes.</p>
+
+<p>To use the fork locally with a supported TinyASR wheel (Linux x86-64 or macOS arm64):</p>
+
+```sh
+pip install --only-binary=tinyasr,av "tafrigh[tinyasr] @ git+https://github.com/SuhaibAtef/tafrigh_tinyasr.git@main"
+tafrigh --use_tinyasr --min_words_per_segment 5 -f txt srt -- lecture.wav
+```
+
+<p>TinyASR transcribes Arabic on the CPU without API keys. Its first run downloads and verifies the official Arabic and voice activity models in the local TinyASR cache. Later runs can transcribe local files offline. Colab retains the cache for the lifetime of the runtime. SRT timings come from TinyASR’s word timestamps.</p>
+
+<p>The <a href="https://github.com/yshalsager/tinyasr-python/blob/main/LICENSE">Python bindings</a> and the <a href="https://github.com/dkaraush/tinyasr#license">TinyASR engine and Arabic model</a> are GPL-3.0-or-later. The fork installs them from upstream without bundling them. Redistribution of a combined package must comply with the upstream license terms.</p>
+
 <h2>Installing Tafrigh</h2>
 
 <h3>Using <code>pip</code></h3>
@@ -60,12 +73,12 @@
 <h3>From the Source Code</h3>
 
 <ul>
-  <li>Download this repository by clicking on Code then Download ZIP or by executing the following command: <code>git clone git@github.com:ieasybooks/tafrigh.git</code></li>
+  <li>Download this repository by clicking on Code then Download ZIP or by executing the following command: <code>git clone https://github.com/SuhaibAtef/tafrigh_tinyasr.git</code></li>
   <li>Extract the file if downloaded as ZIP and navigate to the project folder</li>
-  <li>Execute the following command to install Tafrigh: <code>poetry install</code></li>
+  <li>Execute the following command to install Tafrigh: <code>poetry install -E whisper</code></li>
 </ul>
 
-<p>Add <code>-E wit</code> or <code>-E whisper</code> to specify the dependencies to install.</p>
+<p>Choose <code>-E wit</code>, <code>-E whisper</code>, or <code>-E tinyasr</code> to install the dependencies for that engine.</p>
 
 <h2>Using Tafrigh</h2>
 

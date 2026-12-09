@@ -1,6 +1,4 @@
-> **مؤرشف:** لم يعد هذا المستودع قيد الصيانة. الإصدار الجديد الذي تتم صيانته هو [tafrigh-rs](https://github.com/ieasybooks/tafrigh-rs).
->
-> التوثيق أدناه يخص هذا الإصدار المؤرشف.
+> تضيف هذه النسخة TinyASR إلى إصدار Python الأصلي من تفريغ. مشروع Python الأصلي مؤرشف، وخليفته هو [tafrigh-rs](https://github.com/ieasybooks/tafrigh-rs).
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/7662492/229289746-89c5a4c7-afa6-4d46-a0e6-63dfdeb98285.jpg" style="width: 100%;"/>
@@ -14,7 +12,7 @@
 
   <a href="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml" target="_blank"><img src="https://github.com/ieasybooks/tafrigh/actions/workflows/formatter.yml/badge.svg" /></a>
   <a href="https://sonarcloud.io/summary/new_code?id=ieasybooks_tafrigh" target="_blank"><img src="https://sonarcloud.io/api/project_badges/measure?project=ieasybooks_tafrigh&metric=code_smells" /></a>
-  <a href="https://tafrigh.ieasybooks.com" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
+  <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb" target="_blank"><img src="https://colab.research.google.com/assets/colab-badge.svg" /></a>
 </div>
 
 <div align="center">
@@ -48,6 +46,21 @@
   <li>تثبيت برمجية <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> على حاسبك</li>
 </ul>
 
+<h2 dir="rtl">تفريغ الصوت العربي باستخدام TinyASR</h2>
+
+<p dir="rtl">افتح <a href="https://colab.research.google.com/github/SuhaibAtef/tafrigh_tinyasr/blob/main/colab_notebook.ipynb">دفتر Colab لهذه النسخة</a>، واختر وقت تشغيل عاديًا (CPU) مع Python 3.12 أو أحدث، ثم اختر <code>TinyASR</code> في حقل <code>engine</code>. ألصق رابطًا أو أكثر من YouTube وافصلها بمسافة، أو اترك حقل <code>urls</code> فارغًا وارفع ملفًا أو أكثر من تبويب الملفات. يُنزّل الدفتر ملفات TXT وSRT تلقائيًا عند انتهاء التفريغ.</p>
+
+<p dir="rtl">لاستخدام هذه النسخة محليًا على نظام يدعم الحزمة الجاهزة (Linux x86-64 أو macOS arm64):</p>
+
+```sh
+pip install --only-binary=tinyasr,av "tafrigh[tinyasr] @ git+https://github.com/SuhaibAtef/tafrigh_tinyasr.git@main"
+tafrigh --use_tinyasr --min_words_per_segment 5 -f txt srt -- lecture.wav
+```
+
+<p dir="rtl">يعمل TinyASR على المعالج دون مفتاح API. عند أول تشغيل يتحقق من النموذج العربي الرسمي ونموذج اكتشاف الكلام بعد تنزيلهما ويحتفظ بهما في ذاكرة التخزين المؤقت المحلية. يمكنك بعدها تفريغ الملفات المحلية دون اتصال بالإنترنت. تبقى النماذج المخزنة في Colab طوال مدة جلسة التشغيل. تُستمد أوقات الترجمة النصية من توقيتات الكلمات التي ينتجها TinyASR.</p>
+
+<p dir="rtl">تخضع <a href="https://github.com/yshalsager/tinyasr-python/blob/main/LICENSE">حزمة Python</a> و<a href="https://github.com/dkaraush/tinyasr#license">محرك TinyASR والنموذج العربي</a> لترخيص GPL-3.0-or-later. تُثبَّت من مصادرها الأصلية ولا تُضمَّن في هذه النسخة. عند إعادة توزيعها ضمن حزمة موحّدة، يجب الالتزام بشروط الترخيص الأصلي.</p>
+
 <h2 dir="rtl">تثبيت تفريغ</h2>
 
 <h3 dir="rtl">من خلال <code>pip</code></h3>
@@ -59,12 +72,12 @@
 <h3 dir="rtl">من خلال الشيفرة المصدرية</h3>
 
 <ul dir="rtl">
-  <li>قم بتنزيل هذا المستودع من خلال الضغط على Code ثم Download ZIP أو من خلال تنفيذ الأمر التالي: <code>git clone git@github.com:ieasybooks/tafrigh.git</code></li>
+  <li>قم بتنزيل هذا المستودع من خلال الضغط على Code ثم Download ZIP أو من خلال تنفيذ الأمر التالي: <code>git clone https://github.com/SuhaibAtef/tafrigh_tinyasr.git</code></li>
   <li>قم بفك ضغط الملف إذا قمت بتنزيله بصيغة ZIP وتوجّه إلى مجلد المشروع</li>
-  <li>قم بتنفيذ الأمر التالي لتثبيت تفريغ: <code dir="ltr">poetry install</code></li>
+  <li>قم بتنفيذ الأمر التالي لتثبيت تفريغ: <code dir="ltr">poetry install -E whisper</code></li>
 </ul>
 
-<p dir="rtl">أضف <code dir="ltr">-E wit</code> أو <code dir="ltr">-E whisper</code> لتحديد الاعتماديات المراد تثبيتها.</p>
+<p dir="rtl">اختر <code dir="ltr">-E wit</code> أو <code dir="ltr">-E whisper</code> أو <code dir="ltr">-E tinyasr</code> لتثبيت اعتماديات المحرك المطلوب.</p>
 
 <h2 dir="rtl">استخدام تفريغ</h2>
 
